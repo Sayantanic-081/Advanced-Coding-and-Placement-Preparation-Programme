@@ -12,7 +12,7 @@ public class CyclicSubstring {
         int j=0,maximum=0, current=0;
 
         for (int i=0;i<2*n;i++) {
-            char ch=t.charAt(right);
+            char ch=t.charAt(i);
 
            
             while (set.contains(ch) || (i-j + 1) > n) {
