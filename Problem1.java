@@ -9,17 +9,17 @@ public class CyclicSubstring {
         String t=s+s;  
 
         Set<Character> set = new HashSet<>();
-        int left=0,maximum=0, current=0;
+        int j=0,maximum=0, current=0;
 
-        for (int right=0;right<2*n;right++) {
+        for (int i=0;i<2*n;i++) {
             char ch=t.charAt(right);
 
            
-            while (set.contains(ch) || (right - left + 1) > n) {
-                char lch= t.charAt(left);
+            while (set.contains(ch) || (i-j + 1) > n) {
+                char lch= t.charAt(j);
                 set.remove(lch);
                 current-=(lch - 'a' + 1);
-                left++;
+                j++;
             }
 
             set.add(ch);
